@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d12">
+<title>SMP | Official Player Handbook</title>
+<style>
+:root{
+--bg:#0b0d12;--surface:#131720;--surface2:#1a202c;
+--gold:#d9ad65;--gold2:#f0cf91;--text:#f4f5f7;
+--muted:#969eae;--line:#293140;--green:#70cba0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;line-height:1.65}
+button,input{font:inherit}
+a{text-decoration:none;color:inherit}
+header{
+height:76px;padding:0 7%;display:flex;align-items:center;
+justify-content:space-between;position:sticky;top:0;z-index:20;
+background:#0b0d12eF;backdrop-filter:blur(18px);
+border-bottom:1px solid var(--line)
+}
+.logo{font-size:20px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:25px}
+nav a{font-size:13px;color:var(--muted);transition:.2s}
+nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;color:white;border:0;font-size:25px}
+.hero{
+padding:115px 8% 90px;
+background:radial-gradient(ellipse at 75% 20%,#c0924b20,transparent 48%),
+linear-gradient(135deg,#10151f,#0b0d12);
+border-bottom:1px solid var(--line);
+}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px}
+.hero h1{font-size:clamp(45px,8vw,88px);line-height:1.02;letter-spacing:-3px;margin:24px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:600px;color:var(--muted);font-size:16px}
+.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{
+padding:13px 22px;background:var(--gold);color:#17130e;
+border:1px solid var(--gold);border-radius:6px;font-weight:800;
+cursor:pointer;transition:.2s
+}
+.btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn.secondary{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.secondary:hover{border-color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:65px;max-width:620px}
+.stat{border-left:2px solid var(--gold);padding:7px 16px}
+.stat strong{font-size:24px;display:block}
+.stat small{color:var(--muted)}
+main{max-width:1100px;margin:auto;padding:65px 24px}
+section{margin-bottom:90px;scroll-margin-top:100px}
+h2{font-size:32px;letter-spacing:-1px;margin:8px 0}
+.desc{color:var(--muted);margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card{
+background:var(--surface);border:1px solid var(--line);
+border-radius:10px;padding:23px;transition:.2s
+}
+.card:hover{border-color:#a9824c}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{font-size:14px;color:var(--muted)}
+.card-icon{font-size:24px;margin-bottom:13px}
+.command-list{display:grid;gap:10px}
+.command{
+display:flex;justify-content:space-between;align-items:center;gap:12px;
+background:var(--surface);border:1px solid var(--line);
+border-radius:8px;padding:15px 17px
+}
+.command code{color:var(--gold2);font-size:14px;overflow-wrap:anywhere}
+.command p{font-size:12px;color:var(--muted);margin-top:4px}
+.copy{
+background:var(--surface2);border:1px solid var(--line);
+color:var(--text);padding:8px 12px;border-radius:5px;
+cursor:pointer;white-space:nowrap;font-size:12px
+}
+.copy:hover{border-color:var(--gold);color:var(--gold)}
+.search{
+width:100%;padding:15px;background:var(--surface);
+border:1px solid var(--line);border-radius:7px;
+color:white;margin-bottom:17px;outline:none
+}
+.search:focus{border-color:var(--gold)}
+.note,.warning{padding:17px;border-radius:7px;margin-top:18px;font-size:13px}
+.note{background:#d9ad6510;border:1px solid #d9ad6545;color:#e7d1a7}
+.warning{background:#c45e5010;border:1px solid #c45e5045;color:#e6b4ac}
+.steps{counter-reset:step}
+.steps .card{position:relative;padding-left:60px}
+.steps .card:before{
+counter-increment:step;content:counter(step);
+position:absolute;left:20px;top:20px;color:var(--gold);
+font-size:23px;font-weight:900
+}
+ul{padding-left:20px;color:var(--muted)}
+li{margin:8px 0;font-size:14px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:17px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);font-size:14px;margin-top:12px}
+footer{border-top:1px solid var(--line);padding:40px 20px;text-align:center;color:var(--muted);font-size:13px}
+footer strong{color:var(--gold);letter-spacing:3px}
+.server-ip{background:var(--surface2);padding:13px;border-radius:6px;overflow-wrap:anywhere;margin:12px 0;color:var(--gold2)}
+@media(max-width:700px){
+header{padding:0 5%}
+.menu{display:block}
+nav{display:none;position:absolute;top:75px;left:0;right:0;background:var(--surface);padding:25px;flex-direction:column;gap:18px;border-bottom:1px solid var(--line)}
+nav.open{display:flex}
+.hero{padding:85px 7% 65px}
+.hero h1{letter-spacing:-2px}
+.grid{grid-template-columns:1fr}
+.stats{gap:5px}
+.stat{padding:7px}
+.stat strong{font-size:19px}
+main{padding:50px 17px}
+.command{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SMP<span>.</span></div>
+<button class="menu" aria-label="Open menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+<nav>
+<a href="#home">Home</a>
+<a href="#claims">Claims</a>
+<a href="#trust">Trust</a>
+<a href="#economy">Economy</a>
+<a href="#commands">Commands</a>
+<a href="#rules">Rules</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div class="eyebrow">OFFICIAL SMP PLAYER HANDBOOK</div>
+<h1>BUILD YOUR<br><span>OWN LEGACY.</span></h1>
+<p>
+Welcome to SMP. Explore a living survival world, claim your
+territory, build with friends, trade resources and create
+your own story.
+</p>
+<div class="actions">
+<a href="#commands" class="btn">Explore commands ↗</a>
+<a href="#claims" class="btn secondary">Learn the basics</a>
+</div>
+<div class="stats">
+<div class="stat"><strong>16×16</strong><small>Claim dimensions</small></div>
+<div class="stat"><strong>Bedrock</strong><small>Edition</small></div>
+<div class="stat"><strong>Survival</strong><small>Adventure</small></div>
+</div>
+</div>
+
+<main>
+<section id="start">
+<div class="eyebrow">01 / GET STARTED</div>
+<h2>Welcome to SMP.</h2>
+<p class="desc">Everything you need to begin your journey.</p>
+<div class="grid">
+<div class="card"><div class="card-icon">🌍</div><h3>Explore</h3><p>Discover new places, resources and the perfect location for your base.</p></div>
+<div class="card"><div class="card-icon">🏠</div><h3>Claim</h3><p>Protect your property from unauthorized building and container access.</p></div>
+<div class="card"><div class="card-icon">💰</div><h3>Earn</h3><p>Trade eligible resources and grow your coin balance.</p></div>
+<div class="card"><div class="card-icon">🤝</div><h3>Team up</h3><p>Give trusted friends access to your claimed property.</p></div>
+</div>
+</section>
+
+<section id="claims">
+<div class="eyebrow">02 / PROPERTY</div>
+<h2>Land Claims</h2>
+<p class="desc">Your territory. Your responsibility.</p>
+<div class="card">
+<h3>How does it work?</h3>
+<p>A claim protects a 16×16 chunk that you are standing in, from bedrock to the top of the world.</p>
+</div>
+<div class="grid steps" style="margin-top:15px">
+<div class="card"><h3>Find your location</h3><p>Stand in the chunk you want to protect.</p></div>
+<div class="card"><h3>Claim your land</h3><p>Type /claim in chat.</p></div>
+<div class="card"><h3>Build your base</h3><p>Build inside your protected territory.</p></div>
+<div class="card"><h3>Check your property</h3><p>Use /claims or /claiminfo.</p></div>
+</div>
+<h3 style="margin:25px 0 12px">Claim commands</h3>
+<div class="command-list">
+<div class="command"><div><code>/claim</code><p>Claim the current chunk.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/unclaim</code><p>Remove the current claim.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/unclaimall</code><p>Remove all your claims.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/claims</code><p>View all your claims.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/claiminfo</code><p>Check current claim details.</p></div><button class="copy">Copy</button></div>
+</div>
+<div class="note"><b>Protection note:</b> Claims block ordinary unauthorized building and container access, but do not completely prevent every external interaction or environmental effect.</div>
+</section>
+
+<section id="trust">
+<div class="eyebrow">03 / PERMISSIONS</div>
+<h2>Trust your friends.</h2>
+<p class="desc">Give people permission to access your property.</p>
+<div class="command-list">
+<div class="command"><div><code>/trust PlayerName</code><p>Trust a player in all your claims.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/untrust PlayerName</code><p>Remove a player's permission.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/trusted</code><p>See your trusted players.</p></div><button class="copy">Copy</button></div>
+</div>
+<div class="warning"><b>Important:</b> Trust applies to all your claims, not just one chunk. Only trust players you know.</div>
+</section>
+
+<section id="economy">
+<div class="eyebrow">04 / ECONOMY</div>
+<h2>Money moves the world.</h2>
+<p class="desc">Manage your coins, trade with players and compete for wealth.</p>
+<div class="grid">
+<div class="card"><div class="card-icon">💰</div><h3>Balance</h3><p>Know exactly how many coins you have.</p></div>
+<div class="card"><div class="card-icon">🤝</div><h3>Payments</h3><p>Transfer coins to other players.</p></div>
+<div class="card"><div class="card-icon">🏆</div><h3>Leaderboard</h3><p>Check who has the highest balance.</p></div>
+<div class="card"><div class="card-icon">🛒</div><h3>Trading</h3><p>Buy and sell eligible resources.</p></div>
+</div>
+<div class="command-list" style="margin-top:18px">
+<div class="command"><div><code>/balance</code><p>Check your balance.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/pay PlayerName Amount</code><p>Send coins to another player.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/baltop</code><p>View the richest players.</p></div><button class="copy">Copy</button></div>
+</div>
+</section>
+
+<section id="shop">
+<div class="eyebrow">05 / MARKETPLACE</div>
+<h2>Shop & Trading</h2>
+<p class="desc">Turn your resources into coins or buy what you need.</p>
+<div class="command-list">
+<div class="command"><div><code>/shop</code><p>Open the shop interface.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/sellhand</code><p>Sell the eligible item in your hand.</p></div><button class="copy">Copy</button></div>
+</div>
+<div class="note">The shop supports buying one or eight lots, selling one lot, and selling all eligible items. Named, enchanted or damaged items cannot be sold.</div>
+</section>
+
+<section id="commands">
+<div class="eyebrow">06 / COMMAND DIRECTORY</div>
+<h2>All player commands.</h2>
+<p class="desc">Find a command and copy it into Minecraft chat.</p>
+<input class="search" id="search" placeholder="⌕ Search commands...">
+<div class="command-list" id="allCommands">
+<div class="command"><div><code>/claim</code><p>Claim current chunk.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/unclaim</code><p>Remove current claim.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/unclaimall</code><p>Remove all claims.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/claims</code><p>View your claims.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/claiminfo</code><p>Claim information.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/trust PlayerName</code><p>Trust a player.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/untrust PlayerName</code><p>Remove trusted player.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/trusted</code><p>List trusted players.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/balance</code><p>Check coins.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/pay PlayerName Amount</code><p>Send coins.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/baltop</code><p>Richest players.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/shop</code><p>Open shop.</p></div><button class="copy">Copy</button></div>
+<div class="command"><div><code>/sellhand</code><p>Sell held item.</p></div><button class="copy">Copy</button></div>
+</div>
+</section>
+
+<section id="rules">
+<div class="eyebrow">07 / COMMUNITY</div>
+<h2>Server rules.</h2>
+<p class="desc">Respect the world and everyone who plays in it.</p>
+<div class="card">
+<ul>
+<li>Respect every player.</li>
+<li>Do not steal or grief other players.</li>
+<li>Do not build on claimed land without permission.</li>
+<li>Do not abuse the trust system.</li>
+<li>Do not exploit add-on bugs.</li>
+<li>No harassment or chat spam.</li>
+<li>Respect server staff decisions.</li>
+<li>Report problems to the owner.</li>
+</ul>
+</div>
+</section>
+
+<section id="faq">
+<div class="eyebrow">08 / HELP CENTRE</div>
+<h2>Frequently asked questions.</h2>
+<details><summary>Can someone break blocks in my claim?</summary><p>Ordinary unauthorized block placement and breaking are blocked.</p></details>
+<details><summary>Can friends build on my property?</summary><p>Yes. Use /trust PlayerName. It applies across all your claims.</p></details>
+<details><summary>Can I trust offline players?</summary><p>Players who have joined the server before can be trusted.</p></details>
+<details><summary>Does a claim protect the entire world?</summary><p>No. It protects the current 16×16 chunk. Claim additional chunks separately.</p></details>
+<details><summary>Can monsters attack inside my claim?</summary><p>Yes. Normal monster combat is not disabled.</p></details>
+<details><summary>Are hoppers fully protected?</summary><p>No. Hopper interactions are a known limitation.</p></details>
+<details><summary>Can lava, water and fire enter my land?</summary><p>External liquid flow and spreading fire are not completely prevented.</p></details>
+<details><summary>Why is my command not working?</summary><p>Check the spelling, player name and permissions. Try the lcs: namespace if there is a command conflict, such as /lcs:claim.</p></details>
+<details><summary>Can I sell enchanted items?</summary><p>No. Named, enchanted and damaged items cannot be sold through this shop.</p></details>
+</section>
+
+<section id="server">
+<div class="eyebrow">09 / JOIN THE WORLD</div>
+<h2>See you in SMP.</h2>
+<p class="desc">Connect using Minecraft Bedrock Edition.</p>
+<div class="card">
+<h3>SMP</h3>
+<p style="color:var(--muted);font-size:13px">Server Address</p>
+<div class="server-ip" id="serverIP">ADD_YOUR_ATERNOS_ADDRESS</div>
+<p style="color:var(--muted);font-size:13px">Port: 19132</p>
+<button class="btn" style="margin-top:15px" onclick="copyServer()">Copy server address</button>
+<div class="note">The server address has not been provided yet. Ask the owner for the current Aternos address and port.</div>
+</div>
+</section>
+</main>
+
+<footer>
+<strong>SMP.</strong><br>
+Official Player Handbook<br>
+A community guide for Minecraft Bedrock Edition.
+</footer>
+
+<script>
+function copyText(text){
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text)
+   .then(()=>alert("Copied: "+text))
+   .catch(()=>prompt("Copy this command:",text));
+ }else{
+  prompt("Copy this command:",text);
+ }
+}
+document.querySelectorAll(".copy").forEach(button=>{
+ button.addEventListener("click",()=>{
+  copyText(button.parentElement.querySelector("code").textContent);
+ });
+});
+document.getElementById("search").addEventListener("input",event=>{
+ const q=event.target.value.toLowerCase();
+ document.querySelectorAll("#allCommands .command").forEach(item=>{
+  item.style.display=item.textContent.toLowerCase().includes(q)?"flex":"none";
+ });
+});
+function copyServer(){
+ copyText(document.getElementById("serverIP").textContent);
+}
+document.querySelectorAll("nav a").forEach(a=>{
+ a.addEventListener("click",()=>{
+  document.querySelector("nav").classList.remove("open");
+ });
+});
+</script>
+</body>
+</html>
